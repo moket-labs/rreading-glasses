@@ -7,6 +7,7 @@ on:
     paths-ignore:
       - renovate.json
       - .github/workflows/build-moket-image.yml
+      - .github/workflows/ci.yml
   workflow_dispatch:
 
 permissions:
@@ -27,7 +28,8 @@ jobs:
         run: |
           # A paths-filter timeout/large push must still fail closed before login.
           if git diff --quiet --no-renames "$BEFORE_SHA" "$GITHUB_SHA" -- . \
-            ':(exclude)renovate.json' ':(exclude).github/workflows/build-moket-image.yml'; then
+            ':(exclude)renovate.json' ':(exclude).github/workflows/build-moket-image.yml' \
+            ':(exclude).github/workflows/ci.yml'; then
             echo '::error::Configuration-only push: publication refused.'
             exit 1
           else
